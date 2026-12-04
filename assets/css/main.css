@@ -1143,6 +1143,16 @@ main > .alert:first-child {
   border-radius: 0;
 }
 
+/* In full screen on an iPad, Safari lays its exit button (an X, about 80 by 45px) over
+   the top left corner, so the geology panel starts below it. The @supports test picks
+   out iPhone and iPad browsers: only they know -webkit-touch-callout. */
+@supports (-webkit-touch-callout: none) {
+  .subsite-map:fullscreen .geo-side {
+    top: 60px;
+    max-height: calc(100% - 70px);
+  }
+}
+
 @media (max-width: 68em) {
   body>* {
     width: 100%;
