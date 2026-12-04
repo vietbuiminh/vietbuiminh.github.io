@@ -1,0 +1,149 @@
+{% comment %}
+    Blank subsite header, used by the main_link layout. Every setting is
+    optional front matter on the page; leave one out to get the default.
+
+        title:       heading and browser tab title        (default: site.title)
+        brief:       line at the bottom of the header     (default: page.description)
+        home_label:  top-left link text                   (default: site.title)
+        home_url:    top-left link target                 (default: /)
+        nav_links:   top-right links, a list of label + url
+        bg_image:    header background image, under a dark overlay
+        bg_credit:   credit line for bg_image, at the bottom of the header; markdown links work
+        color_theme: a theme from _data/subsite_themes.yml (default: default)
+        colors:      single colours on top of the theme; any of
+                     background, text, link, highlight, footer, header
+        favicon:     tab icon                             (default: /img/SVG/favicon.svg)
+        noindex:     true asks search engines to skip the page
+        footer_text: footer line, set in main_link.html   (default: Sites by Viet)
+
+    Example:
+
+        ---
+        layout: main_link
+        title: Trip Notes
+        brief: Everything we saved along the way
+        bg_image: /img/cover3.png
+        bg_credit: "Photo: [Jane Doe](https://example.com)"
+        color_theme: ocean
+        colors:
+          link: "#d0367a"
+        nav_links:
+          - label: /photos
+            url: /trip/photos/
+        noindex: true
+        ---
+{% endcomment %}
+{%- comment -%} Colours: page `colors` first, then the chosen theme, then the default theme. {%- endcomment -%}
+{%- assign themes = site.data.subsite_themes -%}
+{%- assign base = themes.default -%}
+{%- assign preset = base -%}
+{%- if page.color_theme -%}
+    {%- assign preset = themes[page.color_theme] | default: base -%}
+{%- endif -%}
+{%- assign c_background = page.colors.background | default: preset.background | default: base.background | default: "white" -%}
+{%- assign c_text = page.colors.text | default: preset.text | default: base.text | default: "rgb(59, 59, 59)" -%}
+{%- assign c_link = page.colors.link | default: preset.link | default: base.link | default: "rgb(34, 103, 78)" -%}
+{%- assign c_highlight = page.colors.highlight | default: preset.highlight | default: base.highlight | default: "rgba(0, 255, 89, 0.214)" -%}
+{%- assign c_footer = page.colors.footer | default: preset.footer | default: base.footer | default: "#ccc" -%}
+{%- assign c_header = page.colors.header | default: preset.header | default: base.header | default: "#16a9f8" -%}
+{%- if page.bg_image -%}
+    {%- capture header_image %}url("{{ page.bg_image | relative_url }}"){% endcapture -%}
+{%- else -%}
+    {%- assign header_image = "none" -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% seo title=false %}
+    {% if page.noindex %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+    {% if page.color_theme and themes[page.color_theme] == nil %}
+    <!-- color_theme "{{ page.color_theme }}" is not in _data/subsite_themes.yml; using default -->
+    {% endif %}
+    <title>{{ page.title | default: site.title }}</title>
+    <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="{{ page.favicon | default: "/img/SVG/favicon.svg" | relative_url }}" type="image/x-icon">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T9TF4F3YQJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-T9TF4F3YQJ');
+    </script>
+    <style>
+        :root {
+            --backgroundcolor: {{ c_background }};
+            --textcolor: {{ c_text }};
+            --linkcolor: {{ c_link }};
+            --highlight: {{ c_highlight }};
+            --footercolor: {{ c_footer }};
+            --headercolor: {{ c_header }};
+            --headerimage: {{ header_image }};
+        }
+
+        .subsite-bg {
+            background: radial-gradient(#000c 0%, #000d), var(--headerimage) 50% / cover var(--headercolor);
+        }
+
+        main a:not(.button) {
+            color: var(--linkcolor);
+        }
+
+        footer {
+            border-top-color: var(--footercolor);
+        }
+
+        .photo-credit {
+            margin-top: 0.75em;
+            font-size: 0.7em;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .photo-credit a {
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="subsite-bg">
+        <nav id="nav-placeholder">
+            <span class="homelink">
+                <a href="{{ page.home_url | default: "/" | relative_url }}">{{ page.home_label | default: site.title }}</a>
+            </span>
+            {% if page.nav_links %}
+            <span class="navlinks">
+                {% for link in page.nav_links %}
+                <a class="hover-underline-animation" href="{{ link.url | relative_url }}" {% if page.url == link.url %}id="active" aria-current="page"{% endif %}>{{ link.label }}</a>
+                {% endfor %}
+            </span>
+            {% endif %}
+        </nav>
+
+        <div class="signature">
+            <h1>{{ page.title | default: site.title | upcase }}</h1>
+        </div>
+
+        {% assign brief = page.brief | default: page.description %}
+        {% if brief %}
+        <div class="selfscript">
+            <span class="brief">{{ brief }}</span>
+        </div>
+        {% endif %}
+
+        {% if page.bg_credit %}
+        <div class="photo-credit">{{ page.bg_credit | markdownify | remove: "<p>" | remove: "</p>" | strip }}</div>
+        {% endif %}
+    </header>
+    <main>

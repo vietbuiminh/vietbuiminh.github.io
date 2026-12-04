@@ -1,0 +1,111 @@
+{%- comment -%}
+    Opensource! This is using MapLibre (loaded from unpkg) and OpenFreeMap tiles, no API key needed.
+    The map code is in assets/js/subsite-map.js; this file only passes it the settings.
+    Example to use (just help me in the future) list the places in front matter.
+    coords and note line up under name (two spaces in from the dash):
+
+        locations:
+          - name: Albuquerque
+            coords: 35.0844, -106.6504    # latitude, longitude: right-click a spot in Google Maps to copy it
+            note: Notes can use **markdown** and [links](https://example.com). Line breaks show as typed.
+          - name: Santa Fe
+            coords: 35.6870, -105.9378
+
+    Optional settings on the include tag:
+    satellite=true         satellite photos with roads and labels on top, and 3D terrain
+    pitch=50               tilt in degrees, 0 is flat (default 50 with satellite, 0 without)
+    locations=page.day2    use another front matter list, or a data file such as site.data.stops
+    height="500px"         map height (default 400px)
+    zoom=12                zoom when there is a single location (default 9)
+    style="https://..."    another MapLibre style URL (default: OpenFreeMap liberty, or bright with satellite)
+
+    Satellite photos are Sentinel-2 cloudless by EOX: about 10 m per pixel, so they blur
+    when zoomed in close. Terrain heights come from Mapterhorn.
+
+    A pin with bad coordinates is skipped, with a warning in the browser console.
+{%- endcomment -%}
+{%- assign map_locations = include.locations | default: page.locations -%}
+{%- assign maplibre_version = "^6.21.0" -%}
+{%- if include.satellite -%}
+    {%- assign map_style = include.style | default: "https://tiles.openfreemap.org/styles/bright" -%}
+    {%- assign map_pitch = include.pitch | default: 50 -%}
+{%- else -%}
+    {%- assign map_style = include.style | default: "https://tiles.openfreemap.org/styles/liberty" -%}
+    {%- assign map_pitch = include.pitch | default: 0 -%}
+{%- endif -%}
+{%- capture map_config -%}
+{
+    "maplibre": "https://unpkg.com/maplibre-gl@{{ maplibre_version }}/dist/maplibre-gl.mjs",
+    "style": {{ map_style | jsonify }},
+    "satellite": {{ include.satellite | default: false | jsonify }},
+    "pitch": {{ map_pitch | jsonify }},
+    "zoom": {{ include.zoom | default: 9 | jsonify }},
+    "locations": [
+    {%- for loc in map_locations %}
+        { "name": {{ loc.name | jsonify }}, "coords": {{ loc.coords | jsonify }}, "lat": {{ loc.lat | jsonify }}, "lng": {{ loc.lng | default: loc.lon | jsonify }}, "note": {{ loc.note | markdownify | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+    ]
+}
+{%- endcapture -%}
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@{{ maplibre_version }}/dist/maplibre-gl.css">
+<style>
+    .subsite-map {
+        width: 100%;
+        height: var(--map-height, 500px);
+        margin: 0 0 1em 0;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+    }
+    .subsite-map .maplibregl-popup-content {
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-family: "Darker Grotesque", sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.2;
+        color: var(--textcolor);
+        background: var(--backgroundcolor);
+    }
+    /* close button: a round 32px target set in from the corner, instead of a small x flush in it */
+    .subsite-map .maplibregl-popup-close-button {
+        top: 4px;
+        right: 4px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-family: Arial, sans-serif;
+        font-size: 22px;
+        line-height: 1;
+        color: var(--textcolor);
+    }
+    .subsite-map .maplibregl-popup-close-button:hover,
+    .subsite-map .maplibregl-popup-close-button:focus-visible {
+        background-color: var(--highlight);
+    }
+    /* keep the first line (the name) clear of the close button; the note below uses the full width */
+    .subsite-map .maplibregl-popup-content > div > :first-child {
+        display: block;
+        margin-right: 26px;
+    }
+    .subsite-map .maplibregl-popup-content p {
+        margin: 0.25em 0 0 0;
+        line-height: 1.2;
+        white-space: pre-line;
+    }
+    .subsite-map [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+        border-bottom-color: var(--backgroundcolor);
+    }
+    .subsite-map [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+        border-top-color: var(--backgroundcolor);
+    }
+    .subsite-map .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+        border-right-color: var(--backgroundcolor);
+    }
+    .subsite-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+        border-left-color: var(--backgroundcolor);
+    }
+</style>
+<div class="subsite-map"{% if include.height %} style="--map-height: {{ include.height }}"{% endif %} role="region" aria-label="Map" data-map="{{ map_config | strip_newlines | xml_escape }}"></div>
+<script type="module" src="{{ "/assets/js/subsite-map.js" | relative_url }}"></script>

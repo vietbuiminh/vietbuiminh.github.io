@@ -1,0 +1,61 @@
+# Colour themes for the main_link layout (the blank subsite theme).
+#
+# Use one on a page:          color_theme: ocean
+# Change single colours too:  colors:
+#                               link: "#d0367a"
+#
+# Add a theme by adding a block below. It only needs the colours it changes:
+# anything it leaves out comes from `default`. Quote hex values ("#ccc"),
+# because YAML reads an unquoted # as the start of a comment.
+#
+#   background  page background
+#   text        body text
+#   link        links in the page, and the button hover fill
+#   highlight   pill behind a link on hover, and behind the current nav link
+#   footer      line above the footer
+#   header      tint under the header's dark overlay (shows when there is no bg_image)
+
+default:  # same look as the main site
+  background: white
+  text: rgb(59, 59, 59)
+  link: rgb(34, 103, 78)
+  highlight: rgba(0, 255, 89, 0.214)
+  footer: "#ccc"
+  header: "#16a9f8"
+
+mint:  # the palette the links page used before
+  text: rgb(17, 29, 23)
+  link: rgb(5, 122, 87)
+  highlight: rgba(0, 255, 234, 0.521)
+
+ocean:
+  background: "#f6fbff"
+  text: "#1c2b36"
+  link: "#0b5c8c"
+  highlight: rgba(0, 170, 255, 0.22)
+  footer: "#c9dceb"
+  header: "#1673f8"
+
+sunset: # brown yellow ish
+  background: "#fffaf5"
+  text: "#3b2a20"
+  link: "#b4441d"
+  highlight: rgba(255, 170, 0, 0.3)
+  footer: "#ecd5c3"
+  header: "#f8a016"
+
+yellow: # very yellow
+  background: "#fffdf0"
+  text: "#3a3220"
+  link: "#8a6100"
+  highlight: rgba(255, 214, 0, 0.45)
+  footer: "#eee0a8"
+  header: "#f8e016"
+
+dark:
+  background: "#141414"
+  text: "#e6e6e6"
+  link: "#6fd3a8"
+  highlight: rgba(0, 255, 137, 0.25)
+  footer: "#333"
+  header: "#444"
