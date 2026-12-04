@@ -41,6 +41,7 @@ Because the site builds in Actions rather than GitHub's classic Pages builder, a
 ├── _posts/              projects and writing, named YYYY-MM-DD-slug.md
 ├── _drafts/             unpublished posts (shown only with --drafts)
 ├── _plugins/            compatibility.rb, a shim for newer Ruby versions
+├── _scripts/            fetch_album.rb, copies the iCloud album's photos before each deploy
 ├── tags/                one page per tag, e.g. tags/engineering.md
 ├── assets/
 │   ├── css/main.css     all site styles
@@ -120,7 +121,21 @@ locations:
     note: Optional, can use **markdown** and [links](https://example.com)
 ```
 
-Add `satellite=true` to the include tag for satellite photos with 3D terrain. Every map also has buttons for full screen, a hiking map and a geologic map; with the geologic map on, clicking a spot shows its rock column. `roadtrip/index.md` is a working example, and the include's other options (tilt, height, zoom, map style) are listed at the top of `_includes/map.html`. The map code itself is in `assets/js/subsite-map.js`, and its styles are in `assets/css/main.css`.
+Add `satellite=true` to the include tag for satellite photos with 3D terrain. Every map also has buttons for full screen, your location, a hiking map and a geologic map; with the geologic map on, clicking a spot shows its rock column. `roadtrip/index.md` is a working example, and the include's other options (tilt, height, zoom, map style) are listed at the top of `_includes/map.html`. The map code itself is in `assets/js/subsite-map.js`, and its styles are in `assets/css/main.css`.
+
+### Photos from an iCloud album
+
+`{% include album.html %}` shows the photos of an iCloud Shared Album as a grid, newest first, and clicking one opens it full size ([`roadtrip/photos.md`](roadtrip/photos.md) uses it). Add photos to the album on your iPhone and they appear on the site the next morning, or straight away if you push a change or press Run workflow in the Actions tab.
+
+The idea comes from Ben Borgers' [e-ink picture frame](https://ben.page/eink), and the photos page credits it. Albums shared with an "Anyone with the link" link (`photos.icloud.com/shared/album/…`) are read through Apple's CloudKit service, as their iCloud page does. Older albums with a Public Website (`www.icloud.com/sharedalbum/#…`) are read the way Ben's frame does it.
+
+Before each deploy, [`_scripts/fetch_album.rb`](_scripts/fetch_album.rb) copies new photos from the album into `assets/img/album/` and writes their list to `_data/album.json`. Both are git-ignored. It also deletes photos that were taken out of the album. Each copy has its location and camera data removed. The copies are kept small for a fast page: 1600px for the full-size view and 512px for the grid, about 300 KB and 30 KB per photo. To change that, edit `FULL` and `THUMB` at the top of the script, then delete the `album-` caches (Actions › Caches) so the photos are made again. Captions show, but contributors' names don't, and videos are left out. The workflow also runs once a day, just after midnight US time, to pick up new photos, and keeps the photos between runs in the Actions cache.
+
+- **Setup:** in the Photos app, share the album with anyone who has the link (or, for an older shared album, turn on Public Website) and copy the link. Save it as a repository secret named `ICLOUD_ALBUM` (Settings › Secrets and variables › Actions).
+- **Keep the link private:** anyone with it can see the album owner's name and email address, and if the album lets people with the link add photos, whatever they add shows up on the site at the next run.
+- **Locally:** run `ruby _scripts/fetch_album.rb "<album link>"` once before `jekyll serve`. It needs ImageMagick (`brew install imagemagick`).
+- **If it breaks:** the script uses the same unofficial requests as the album's iCloud page, so Apple could change them. If a run fails, it warns in the Actions log and the photos from the last run stay up.
+- **Taking the photos down:** stop sharing the album by link (or turn off Public Website), or delete it, and the next run removes them from the site.
 
 ## Plugins
 
