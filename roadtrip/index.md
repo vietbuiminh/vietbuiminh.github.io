@@ -23,17 +23,28 @@ locations:
 >
 > ![Multi-variate ENSO Index which uses SST, winds, SLP, and OLR. It is calculated using the JRAQ-3 reanalysis dataset and the NCEI OLR. Produced at NOAA PSL.](https://psl.noaa.gov/enso/dashboard/img/meiv2panel.png){: loading="lazy"}
 >
-> ### Snow forecast for northern New Mexico
+> [El Niño dashboard from NOAA PSL](https://psl.noaa.gov/enso/dashboard.html){: .button}
+>
+> ### Northern New Mexico
 > The latest storm forecast from NWS Albuquerque. It updates with each forecast; between storms it can show an older one.
 >
 > ![NWS Albuquerque map of forecast total snow accumulation across New Mexico for the latest storm](https://www.weather.gov/images/abq/winter/StormTotalSnow.jpg){: loading="lazy"}
 >
-> ### Risk of heavy snow, 8–14 days out
+> [More from NWS Albuquerque](https://www.weather.gov/winter?sid=abq){: .button}
+>
+> ### West Texas and SE New Mexico
+> The latest storm forecast from NWS Midland/Odessa.
+>
+> ![NWS Midland/Odessa map of forecast total snow accumulation across West Texas and southeastern New Mexico for the latest storm](https://www.weather.gov/images/maf/winter/StormTotalSnow.jpg){: loading="lazy"}
+>
+> [More from NWS Midland/Odessa](https://www.weather.gov/winter?sid=maf){: .button}
+>
+> ### Risk of heavy snow, 8-14 days out
 > From the Climate Prediction Center, updated daily.
 >
 > ![Climate Prediction Center map of the risk of heavy snow across the US, 8 to 14 days out](https://www.cpc.ncep.noaa.gov/products/predictions/threats/snow_probhazards_d8_14_contours.png){: loading="lazy"}
 >
-> [More winter forecasts from NWS Albuquerque](https://www.weather.gov/winter?sid=abq){: .button}
+> [More from CPC](https://www.cpc.ncep.noaa.gov/products/predictions/threats/threats.php){: .button}
 {: .alert .compact}
 
 Timeline: Starting trip on 12/27 and meet at Heron on 1/4
