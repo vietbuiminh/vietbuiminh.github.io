@@ -726,11 +726,43 @@ main > .alert:first-child {
   max-height: 70vh;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.75em 10px 8px 10px;
+  padding: 0 10px; /* the space above and below the content comes from the shadows below */
   border: 2px solid var(--alert-border);
   border-top: none;
   border-radius: 0 0 10px 10px;
   background-color: var(--alert-bg);
+}
+
+/* Scroll shadows*/
+.alert.hanging .alert-panel::before,
+.alert.hanging .alert-panel::after {
+  --shadow: 18px;
+  content: "";
+  display: block;
+  position: sticky;
+  z-index: 1;
+  height: var(--shadow);
+  margin: 0 -10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.alert.hanging .alert-panel::before {
+  top: 0;
+  margin-bottom: calc(0.75em - var(--shadow)); /* 0.75em above the content */
+  background: linear-gradient(rgb(0 0 0 / 25%), transparent);
+}
+
+.alert.hanging .alert-panel::after {
+  bottom: 0;
+  margin-top: calc(8px - var(--shadow)); /* 8px below the content */
+  background: linear-gradient(transparent, rgb(0 0 0 / 25%));
+}
+
+.alert.hanging .alert-panel.more-above::before,
+.alert.hanging .alert-panel.more-below::after {
+  opacity: 1;
 }
 
 .alert.hanging:has(> details[open]) {

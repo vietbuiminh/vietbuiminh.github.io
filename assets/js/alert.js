@@ -47,9 +47,28 @@
             };
         };
         alertToggles.set(details, toggle);
+
+        // Scroll shadows (main.css): mark whether the panel has more to scroll to above or below.
+        const markMore = () => {
+            panel.classList.toggle("more-above", panel.scrollTop > 1);
+            panel.classList.toggle("more-below", panel.scrollTop + panel.clientHeight < panel.scrollHeight - 1);
+        };
+        panel.addEventListener("scroll", markMore, { passive: true });
+        panel.addEventListener("load", markMore, true); // a lazy-loaded image makes the content taller
+        new ResizeObserver(markMore).observe(panel); // opening, closing, a resized window
+
+        const scrollToTop = () => {
+            if (!box.classList.contains("hanging")) return;
+            const offset = box.getBoundingClientRect().top;
+            if (Math.abs(offset) < 1) return;
+            window.scrollBy({ top: offset, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        };
+
         summary.addEventListener("click", (event) => {
             event.preventDefault(); // the toggle above opens and closes it instead
-            toggle(!details.open || details.classList.contains("closing"));
+            const opening = !details.open || details.classList.contains("closing");
+            toggle(opening);
+            if (opening) scrollToTop();
         });
     }
 
