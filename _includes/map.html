@@ -1,6 +1,7 @@
 {%- comment -%}
     Opensource! This is using MapLibre (loaded from unpkg) and OpenFreeMap tiles, no API key needed.
-    The map code is in assets/js/subsite-map.js; this file only passes it the settings.
+    The map code is in assets/js/subsite-map.js and its styles in assets/css/main.css;
+    this file only passes it the settings.
     Example to use (just help me in the future) list the places in front matter.
     coords and note line up under name (two spaces in from the dash):
 
@@ -48,64 +49,5 @@
 }
 {%- endcapture -%}
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@{{ maplibre_version }}/dist/maplibre-gl.css">
-<style>
-    .subsite-map {
-        width: 100%;
-        height: var(--map-height, 500px);
-        margin: 0 0 1em 0;
-        border: 1px solid #ccc;
-        border-radius: 10px;
-    }
-    /* corner radius stays MapLibre's: it squares the corner the pointer attaches to */
-    .subsite-map .maplibregl-popup-content {
-        padding: 10px 14px;
-        font-family: "Darker Grotesque", sans-serif;
-        font-size: 1.1rem;
-        line-height: 1.2;
-        color: var(--textcolor);
-        background: var(--backgroundcolor);
-    }
-    /* close button: a round 32px target set in from the corner, instead of a small x flush in it */
-    .subsite-map .maplibregl-popup-close-button {
-        top: 4px;
-        right: 4px;
-        width: 32px;
-        height: 32px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        font-family: Arial, sans-serif;
-        font-size: 22px;
-        line-height: 1;
-        color: var(--textcolor);
-    }
-    .subsite-map .maplibregl-popup-close-button:hover,
-    .subsite-map .maplibregl-popup-close-button:focus-visible {
-        background-color: var(--highlight);
-    }
-    /* keep the first line (the name) clear of the close button; the note below uses the full width */
-    .subsite-map .maplibregl-popup-content > div > :first-child {
-        display: block;
-        margin-right: 26px;
-    }
-    .subsite-map .maplibregl-popup-content p {
-        margin: 0.25em 0 0 0;
-        line-height: 1.2;
-        white-space: pre-line;
-    }
-    .subsite-map [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
-        border-bottom-color: var(--backgroundcolor);
-    }
-    .subsite-map [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
-        border-top-color: var(--backgroundcolor);
-    }
-    .subsite-map .maplibregl-popup-anchor-left .maplibregl-popup-tip {
-        border-right-color: var(--backgroundcolor);
-    }
-    .subsite-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {
-        border-left-color: var(--backgroundcolor);
-    }
-</style>
 <div class="subsite-map"{% if include.height %} style="--map-height: {{ include.height }}"{% endif %} role="region" aria-label="Map" data-map="{{ map_config | strip_newlines | xml_escape }}"></div>
 <script type="module" src="{{ "/assets/js/subsite-map.js" | relative_url }}"></script>

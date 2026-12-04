@@ -78,7 +78,7 @@ function buildMap(maplibregl, container, config) {
         }
         if (p.note) content.insertAdjacentHTML("beforeend", p.note);
         if (content.childNodes.length) {
-            marker.setPopup(new maplibregl.Popup({ offset: 25, maxWidth: "280px" }).setDOMContent(content));
+            marker.setPopup(new maplibregl.Popup({ offset: 25, maxWidth: "min(280px, 60%)" }).setDOMContent(content));
         }
         marker.addTo(map);
     }

@@ -573,12 +573,14 @@ p .hover-underline-animation,
 .alert {
   --alert-color: red;
   --alert-text: white;
+  --alert-bg: var(--alert-color);
+  --alert-border: white;
   margin: 0 0 1.5em 0;
   padding: 20px 10px 8px;
-  border: 2px solid white;
+  border: 2px solid var(--alert-border);
   border-radius: 10px;
-  background-color: var(--alert-color);
-  box-shadow: 0 0 30px var(--alert-color);
+  background-color: var(--alert-bg);
+  filter: drop-shadow(0 0 15px var(--alert-color));
   color: var(--alert-text);
   text-align: center;
 }
@@ -598,16 +600,21 @@ p .hover-underline-animation,
   --alert-text: white;
 }
 
-/* While open, the red alert turns a lighter red with near-black text, easier on the
-   eyes for reading what's inside; it turns back to red as soon as it starts closing. */
+/* While open, the red alert keeps its red heading bar with white text, and its border
+   turns red; the content below turns white with the theme's text colour, easier on the
+   eyes for reading. It all turns back as soon as it starts closing. */
 .alert:not(.warning, .info, .success):has(> details[open]:not(.closing)) {
-  --alert-color: #f87171;
-  --alert-text: #1a1a1a;
+  --alert-border: var(--alert-color);
+}
+
+.alert:not(.warning, .info, .success):has(> details[open]:not(.closing)) .alert-panel {
+  --alert-bg: white;
+  --alert-text: var(--textcolor);
 }
 
 .alert,
 .alert .alert-panel {
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Compact alert: assets/js/alert.js wraps the content in a <details>, with the heading as its <summary> */
@@ -686,8 +693,20 @@ main > .alert:first-child {
   }
 }
 
+/* the content below the heading; its colours follow the alert unless the open state
+   above gives it its own */
 .alert .alert-panel {
   padding-top: 0.75em; /* inside the panel, so the slide animation includes it */
+  background-color: var(--alert-bg);
+  color: var(--alert-text);
+}
+
+/* in an alert lower on the page, the panel reaches the box's inner edges (through the
+   compact padding), so white content fills the box below the heading */
+.alert:not(.hanging) .alert-panel {
+  margin: 0 -10px -14px -10px;
+  padding: 0.75em 10px 8px 10px;
+  border-radius: 0 0 8px 8px;
 }
 
 /* A compact alert at the top of the page opens over the page instead of pushing it down:
@@ -708,11 +727,10 @@ main > .alert:first-child {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0.75em 10px 8px 10px;
-  border: 2px solid white;
+  border: 2px solid var(--alert-border);
   border-top: none;
   border-radius: 0 0 10px 10px;
-  background-color: var(--alert-color);
-  box-shadow: 0 0 10px var(--alert-color);
+  background-color: var(--alert-bg);
 }
 
 .alert.hanging:has(> details[open]) {
@@ -793,7 +811,89 @@ main > .alert:first-child {
 .alert a.button:focus-visible {
   border-color: var(--alert-text);
   background: var(--alert-text);
-  color: var(--alert-color);
+  color: var(--alert-bg);
+}
+
+/* Map from _includes/map.html (MapLibre). These rules are all more specific than
+   MapLibre's own, so they win even though its stylesheet loads after this one. */
+.subsite-map {
+  width: 100%;
+  height: var(--map-height, 500px);
+  margin: 0 0 1em 0;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+/* corner radius stays MapLibre's: it squares the corner the pointer attaches to */
+.subsite-map .maplibregl-popup-content {
+  padding: 10px 14px;
+  font-family: "Darker Grotesque", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--textcolor);
+  background: var(--backgroundcolor);
+}
+
+/* close button: a round 32px target set in from the corner, instead of a small x flush in it */
+.subsite-map .maplibregl-popup-close-button {
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--textcolor);
+}
+
+.subsite-map .maplibregl-popup-close-button:hover,
+.subsite-map .maplibregl-popup-close-button:focus-visible {
+  background-color: var(--highlight);
+}
+
+/* keep the first line (the name) clear of the close button; the note below uses the full width */
+.subsite-map .maplibregl-popup-content > div > :first-child {
+  display: block;
+  margin-right: 26px;
+}
+
+.subsite-map .maplibregl-popup-content p {
+  margin: 0.25em 0 0 0;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.subsite-map [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip {
+  border-bottom-color: var(--backgroundcolor);
+}
+
+.subsite-map [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip {
+  border-top-color: var(--backgroundcolor);
+}
+
+.subsite-map .maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--backgroundcolor);
+}
+
+.subsite-map .maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--backgroundcolor);
+}
+
+/* on narrow screens the map runs edge to edge with square corners: it reaches through
+   main's side padding (1.5rem there, from body > *) instead of changing it */
+@media (max-width: 68em) {
+  .subsite-map {
+    width: auto;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    border-right: none;
+    border-left: none;
+    border-radius: 0;
+  }
 }
 
 @media (max-width: 68em) {
