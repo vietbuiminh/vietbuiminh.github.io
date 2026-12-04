@@ -12,7 +12,7 @@
             coords: 35.6870, -105.9378
 
     Optional settings on the include tag:
-    satellite=true         satellite photos with roads and labels on top, and 3D terrain
+    satellite=true         satellite photos with roads and labels on top, and 3D terrain (starts as a globe)
     pitch=50               tilt in degrees, 0 is flat (default 50 with satellite, 0 without)
     locations=page.day2    use another front matter list, or a data file such as site.data.stops
     height="500px"         map height (default 400px)
@@ -56,9 +56,9 @@
         border: 1px solid #ccc;
         border-radius: 10px;
     }
+    /* corner radius stays MapLibre's: it squares the corner the pointer attaches to */
     .subsite-map .maplibregl-popup-content {
         padding: 10px 14px;
-        border-radius: 8px;
         font-family: "Darker Grotesque", sans-serif;
         font-size: 1.1rem;
         line-height: 1.2;

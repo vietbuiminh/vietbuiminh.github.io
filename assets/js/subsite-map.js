@@ -62,6 +62,7 @@ function buildMap(maplibregl, container, config) {
         cooperativeGestures: true,
     });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    map.addControl(new maplibregl.GlobeControl(), "top-right"); // switch between globe and flat map
     if (config.satellite) {
         map.addControl(new maplibregl.TerrainControl({ source: "terrain", exaggeration: TERRAIN_EXAGGERATION }), "top-right");
     }
