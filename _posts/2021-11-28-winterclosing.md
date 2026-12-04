@@ -6,25 +6,11 @@ categories: [ca]
 sitemap: false
 ---
 
-<style>
-    #red-action {
-        background-color: red;
-        margin: 0 !important;
-        padding: 20px 10px 8px;
-        border-radius: 10px;
-        text-align: center;
-        box-shadow: 0px 0px 10px red;
-        border: solid 2px white;
-        color: white;
-    }
-</style>
-
-<div id="red-action">
-    <h2>24 HOUR QUIET HOURS NOTICE</h2>
-    <p>Begin at 12:01 AM Sat, Dec 4th (Fri -> Sat Morning) <br>
-    Why? Final week and people need to sleep and study</p>
-
-</div>
+> ## 24 HOUR QUIET HOURS NOTICE
+>
+> Begin at 12:01 AM Sat, Dec 4th (Fri -> Sat Morning)<br>
+> Why? Final week and people need to sleep and study
+{: .alert}
 
 ### Residence Hall will close for Winter Break from
 

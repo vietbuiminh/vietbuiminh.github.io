@@ -17,6 +17,25 @@ locations:
     coords: 30.4362, -91.1895
     note: "100 Terrace Ave, Baton Rouge, LA 70802\n[lsu.edu/river](https://www.lsu.edu/river/)"
 ---
+> ## EL Nino Risk
+>
+> Since this year we are experiencing the strongest El Nino on record. Pay attention to the upcoming prediction of percipitation/snow for the NW region from the National Weather Service
+>
+> ![Multi-variate ENSO Index which uses SST, winds, SLP, and OLR. It is calculated using the JRAQ-3 reanalysis dataset and the NCEI OLR. Produced at NOAA PSL.](https://psl.noaa.gov/enso/dashboard/img/meiv2panel.png){: loading="lazy"}
+>
+> ### Snow forecast for northern New Mexico
+> The latest storm forecast from NWS Albuquerque. It updates with each forecast; between storms it can show an older one.
+>
+> ![NWS Albuquerque map of forecast total snow accumulation across New Mexico for the latest storm](https://www.weather.gov/images/abq/winter/StormTotalSnow.jpg){: loading="lazy"}
+>
+> ### Risk of heavy snow, 8–14 days out
+> From the Climate Prediction Center, updated daily.
+>
+> ![Climate Prediction Center map of the risk of heavy snow across the US, 8 to 14 days out](https://www.cpc.ncep.noaa.gov/products/predictions/threats/snow_probhazards_d8_14_contours.png){: loading="lazy"}
+>
+> [More winter forecasts from NWS Albuquerque](https://www.weather.gov/winter?sid=abq){: .button}
+{: .alert .compact}
+
 Timeline: Starting trip on 12/27 and meet at Heron on 1/4
 
 [New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)

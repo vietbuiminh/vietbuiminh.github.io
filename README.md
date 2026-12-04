@@ -140,6 +140,16 @@ All styles are in [`assets/css/main.css`](assets/css/main.css).
 - **`tag`** / **`button`**: the rounded pills used for tags and breadcrumbs.
 - **`imgrow`**: a three-column photo grid.
 - **`sticker`**: a tilted cut-out image that spins in on page load. Inside an `imgrow` it overlaps the photos. Use `sticker standalone` to place one on its own in the text.
+- **`alert`**: a coloured warning or notice box, in four kinds: `danger` (red, the default), `warning` (yellow), `info` (blue) and `success` (green). Write a blockquote and put the classes on the line after it:
+
+  ```markdown
+  > ## El Niño Risk
+  >
+  > Text, images and links as usual.
+  {: .alert .warning}
+  ```
+
+  Set any other colour with `{: .alert style="--alert-color: purple"}`. Add `.compact` to show only the heading until the box is clicked (`{: .alert .compact}`); [`assets/js/alert.js`](assets/js/alert.js) does the folding, and every layout loads it.
 
 ## Notes to myself: Liquid
 

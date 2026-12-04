@@ -560,6 +560,155 @@ p .hover-underline-animation,
 
 /* End of IMPORTANT */
 
+/* Alert box, in four kinds: danger (red, the default), warning (yellow), info (blue)
+   and success (green). In markdown, write a blockquote and put the class on the
+   line after it:
+
+     > ## Heading
+     > Text, images and links as usual.
+     {: .alert .warning}
+
+   Any other colour: {: .alert style="--alert-color: purple"}
+   Add .compact to show only the heading until clicked ({: .alert .compact}). */
+.alert {
+  --alert-color: red;
+  --alert-text: white;
+  margin: 0 0 1.5em 0;
+  padding: 20px 10px 8px;
+  border: 2px solid white;
+  border-radius: 10px;
+  background-color: var(--alert-color);
+  box-shadow: 0 0 10px var(--alert-color);
+  color: var(--alert-text);
+  text-align: center;
+}
+
+.alert.warning {
+  --alert-color: #f8e016;
+  --alert-text: #222;
+}
+
+.alert.info {
+  --alert-color: #0b72c4;
+}
+
+.alert.success {
+  --alert-color: rgb(34, 103, 78);
+}
+
+/* Compact alert: assets/js/alert.js wraps the content in a <details>, with the heading as its <summary> */
+.alert.compact {
+  padding: 14px 10px;
+}
+
+/* Hanging alert: an alert at the very top of the page content (straight after the
+   front matter) hangs from the top edge like a tab. Instead of changing main's
+   padding, it reaches up through it with a negative margin and gives the same amount
+   back as its own top padding, so its heading still starts at the site's usual top
+   spacing, level with the nav. assets/js/alert.js adds .hanging (it also lifts the
+   alert above a layout's date and breadcrumbs); main > .alert:first-child covers
+   pages without JavaScript. */
+.alert.hanging,
+main > .alert:first-child {
+  --site-gap: 2.5rem; /* the body > * padding */
+  margin-top: calc(-1 * var(--site-gap));
+  margin-bottom: var(--site-gap);
+  padding-top: var(--site-gap);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+@media (max-width: 68em) {
+  .alert.hanging,
+  main > .alert:first-child {
+    --site-gap: 1.5rem; /* the body > * padding on narrow screens */
+  }
+}
+
+/* the heading is the clickable bar; equal side padding keeps it centred and clear of the icon */
+.alert summary {
+  position: relative;
+  padding: 0 2.25em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.alert summary::-webkit-details-marker {
+  display: none;
+}
+
+.alert summary > :is(h1, h2, h3, h4, h5, h6) {
+  padding: 0;
+}
+
+/* + / - icon, drawn as two bars in the text colour. It sits at the right of the
+   heading bar: the middle right while closed, the top right of the content once open. */
+.alert summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.5em;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
+  transition: background-size 0.2s ease;
+}
+
+.alert details[open] > summary::after {
+  background-size: 100% 3px, 3px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert summary::after {
+    transition: none;
+  }
+}
+
+.alert details[open] > summary {
+  margin-bottom: 0.75em;
+}
+
+.alert summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* headings wrap onto a second line without overlapping */
+.alert h1,
+.alert h2,
+.alert h3,
+.alert h4 {
+  line-height: 1;
+}
+
+.alert a:link,
+.alert a:visited {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* a link written [text](url){: .button} inside an alert: the site's pill button in the
+   alert's text colour, filling in on hover */
+.alert a.button {
+  display: inline-block;
+  margin: 0.25em 0 0.5em 0;
+  padding: 2px 16px 5px 16px;
+  border: 2px solid currentColor;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alert a.button:hover,
+.alert a.button:focus-visible {
+  border-color: var(--alert-text);
+  background: var(--alert-text);
+  color: var(--alert-color);
+}
+
 @media (max-width: 68em) {
   body>* {
     width: 100%;
