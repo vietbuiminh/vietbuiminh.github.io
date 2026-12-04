@@ -8,3 +8,18 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-feed
+defaults:
+  - scope: # use the scope for future subsite making :-)
+      path: "roadtrip"
+    values:
+      layout: main_link
+      bg_image: https://geoinfo.nmt.edu/tour/state/heron_lake/burrows1.jpg
+      bg_credit: "Photo: [New Mexico Bureau of Geology & Mineral Resources](https://geoinfo.nmt.edu/tour/state/heron_lake/)"
+      color_theme: sunset
+      nav_links:
+        - label: /notes
+          url: /roadtrip/
+        - label: /photos
+          url: /roadtrip/photos/
+      noindex: true
+      sitemap: false
