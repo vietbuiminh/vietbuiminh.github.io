@@ -120,7 +120,7 @@ locations:
     note: Optional, can use **markdown** and [links](https://example.com)
 ```
 
-Add `satellite=true` to the include tag for satellite photos with 3D terrain. `roadtrip/index.md` is a working example, and the include's other options (tilt, height, zoom, map style) are listed at the top of `_includes/map.html`. The map code itself is in `assets/js/subsite-map.js`, and its styles are in `assets/css/main.css`.
+Add `satellite=true` to the include tag for satellite photos with 3D terrain. Every map also has buttons for full screen, a hiking map and a geologic map; with the geologic map on, clicking a spot shows its rock column. `roadtrip/index.md` is a working example, and the include's other options (tilt, height, zoom, map style) are listed at the top of `_includes/map.html`. The map code itself is in `assets/js/subsite-map.js`, and its styles are in `assets/css/main.css`.
 
 ## Plugins
 

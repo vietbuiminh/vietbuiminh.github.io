@@ -883,6 +883,211 @@ main > .alert:first-child {
   border-left-color: var(--backgroundcolor);
 }
 
+/* the hiking and geologic map buttons (LayerButtons in subsite-map.js). The icon is a
+   mask, so its colour can follow the button: blue while that map shows, like the
+   terrain button. */
+.subsite-map .subsite-map-layer .maplibregl-ctrl-icon {
+  background-color: #333;
+  -webkit-mask: var(--layer-icon) center / 29px 29px no-repeat;
+  mask: var(--layer-icon) center / 29px 29px no-repeat;
+}
+
+.subsite-map .subsite-map-layer[aria-pressed="true"] .maplibregl-ctrl-icon {
+  background-color: #33b5e5;
+}
+
+.subsite-map .subsite-map-hiking {
+  --layer-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29' fill='none' stroke='%23333' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15.5' cy='6.5' r='2.1' fill='%23333' stroke='none'/%3E%3Cpath d='M14.6 10.2 13 16.2' stroke-width='2.8'/%3E%3Cpath d='m13 16.2 2.6 3.1v4.2M13 16.2l-2.1 7.3M14.4 11.4l2.9 3.4' stroke-width='2'/%3E%3Cpath d='M18.8 11.5 18 24' stroke-width='1.4'/%3E%3Crect x='9.6' y='10.2' width='3.4' height='5.6' rx='1.2' transform='rotate(15 11.3 13)' fill='%23333' stroke='none'/%3E%3C/svg%3E");
+}
+
+.subsite-map .subsite-map-geology {
+  --layer-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M6 6h17v17H6z' fill='none' stroke='%23333' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M6 6h10.2l-.8 4.2H6zM6 13.5h8.8l-.8 4.2H6zM15.8 8.4H23v4.2h-8zM14.3 16H23v4.2h-9.5z' fill='%23333'/%3E%3Cpath d='m16.6 5-4 19' stroke='%23333' stroke-width='1.3'/%3E%3C/svg%3E");
+}
+
+/* geology panel (assets/js/geology-panel.js): with the geologic map on, a click shows a
+   stack at the top left: the rock at the surface, then the rock column under it */
+.subsite-map.geo-active .maplibregl-canvas-container.maplibregl-interactive:not(:active) {
+  cursor: crosshair;
+}
+
+/* the stack: it reaches across to the map buttons on the right (right: 50px), but each
+   box is only as wide as it needs: the bar and hint fit their text, up to that full
+   width, and the column has its own width. Only as tall as what's in it; clicks around
+   and between the boxes go through to the map. */
+.subsite-map .geo-side {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  right: 50px;
+  max-height: calc(100% - 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.subsite-map .geo-side > * {
+  pointer-events: auto;
+  font-family: "Darker Grotesque", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--textcolor);
+  background: var(--backgroundcolor);
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
+}
+
+.subsite-map .geo-side > [hidden] {
+  display: none;
+}
+
+/* the column takes the room left under the bar and scrolls; position: relative makes it
+   the box the JS measures from when it scrolls the outlined unit into view */
+.subsite-map .geo-column {
+  position: relative;
+  width: min(250px, 60%);
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.subsite-map .geo-column-name {
+  font-size: 1.15em;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--linkcolor);
+}
+
+.subsite-map .geo-column-span {
+  margin-bottom: 8px;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.subsite-map .geo-units {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  list-style: none;
+}
+
+/* one rock unit: the rock type's pattern (set in the JS) over the unit's colour, and the
+   name on a patch of plain colour so the pattern doesn't run through the letters */
+.subsite-map .geo-units li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.1em;
+  padding: 3px 4px;
+  border: 1px solid rgb(0 0 0 / 25%);
+  background-color: var(--unit-color);
+  background-size: 36px;
+  color: var(--unit-text);
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.subsite-map .geo-units li span {
+  padding: 0 4px;
+  border-radius: 3px;
+  background-color: var(--unit-color);
+}
+
+/* the rock at the surface where the map was clicked: a thick outline drawn inside the
+   box (so nothing shifts), with a thin white ring inside it to show on dark units too.
+   Dashed when the units are only the same age, with no direct link in Macrostrat. */
+.subsite-map .geo-units li.geo-match,
+.subsite-map .geo-units li.geo-same-age {
+  outline: 3px solid var(--textcolor);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px white;
+}
+
+.subsite-map .geo-units li.geo-same-age {
+  outline-style: dashed;
+}
+
+.subsite-map .geo-column-key {
+  margin: -4px 0 8px 0;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.subsite-map .geo-note {
+  margin: 0;
+}
+
+.subsite-map .geo-credit {
+  margin: 8px 0 0 0;
+  font-size: 0.8em;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
+.subsite-map .geo-credit a {
+  color: inherit;
+}
+
+.subsite-map .geo-bar,
+.subsite-map .geo-hint-box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+}
+
+.subsite-map .geo-bar-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.subsite-map .geo-name {
+  font-size: 1.2em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* the period chip: the period's colour on the geologic time scale. In a narrow stack the
+   age wraps under the period name instead of running out of the chip. */
+.subsite-map .geo-period {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  padding: 2px 8px 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.subsite-map .geo-age {
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.subsite-map .geo-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: 22px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.subsite-map .geo-close:hover,
+.subsite-map .geo-close:focus-visible {
+  background-color: var(--highlight);
+}
+
 /* on narrow screens the map runs edge to edge with square corners: it reaches through
    main's side padding (1.5rem there, from body > *) instead of changing it */
 @media (max-width: 68em) {
@@ -894,6 +1099,16 @@ main > .alert:first-child {
     border-left: none;
     border-radius: 0;
   }
+}
+
+/* full screen (the top button): the whole window, without the frame, rounded corners or
+   the narrow-screen margins above. On iPhones MapLibre uses its pseudo-fullscreen class
+   instead, which fixes the map over the page. */
+.subsite-map:fullscreen,
+.subsite-map.maplibregl-pseudo-fullscreen {
+  margin: 0;
+  border: none;
+  border-radius: 0;
 }
 
 @media (max-width: 68em) {
