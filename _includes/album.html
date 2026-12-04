@@ -12,7 +12,7 @@
 <a class="album-photo" href="{{ photo.src | relative_url }}" data-caption="{{ photo.caption | xml_escape }}" data-date="{{ photo.date }}"><img src="{{ photo.thumb | relative_url }}" alt="{{ photo.caption | default: 'A photo from the trip' | xml_escape }}" loading="lazy"></a>
 {%- endfor %}
 </div>
-<p class="album-credit">Inspired by Ben Borgers' <a href="https://ben.page/eink">e-ink picture frame</a>, which shows photos from an iCloud album.</p>
+<p class="album-credit">Inspired by Ben Borgers' <a href="https://ben.page/eink">e-ink picture frame</a></p>
 <script src="{{ "/assets/js/album.js" | relative_url }}" defer></script>
 {%- else -%}
 <p>No photos yet.</p>
