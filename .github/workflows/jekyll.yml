@@ -11,6 +11,11 @@ on:
   push:
     branches: ["main"]
 
+  # Once a day, so new photos in the iCloud album reach /roadtrip/photos/. 08:23 UTC is
+  # just after midnight in US time zones, so each day's photos go up overnight.
+  schedule:
+    - cron: "23 8 * * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -42,6 +47,34 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
+      # The photos from the iCloud album (_scripts/fetch_album.rb). The cache keeps them
+      # between runs, so each run only downloads new ones, and a run that can't reach
+      # iCloud still has the last ones.
+      - name: Restore the album's photos
+        id: album-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            assets/img/album
+            _data/album.json
+          key: album-${{ github.run_id }}
+          restore-keys: album-
+      - name: Copy new photos from the iCloud album
+        run: |
+          command -v magick >/dev/null || command -v convert >/dev/null ||
+            { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          ruby _scripts/fetch_album.rb
+        env:
+          ICLOUD_ALBUM: ${{ secrets.ICLOUD_ALBUM }}
+      - name: Save the album's photos for the next run
+        # only when they changed: the key is a hash of the list of photos
+        if: hashFiles('_data/album.json') != '' && steps.album-cache.outputs.cache-matched-key != format('album-{0}', hashFiles('_data/album.json'))
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            assets/img/album
+            _data/album.json
+          key: album-${{ hashFiles('_data/album.json') }}
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

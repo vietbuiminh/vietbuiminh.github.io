@@ -135,8 +135,12 @@ export class GeologyPanel {
         this.side.append(this.hint, this.bar, this.column);
         this.container.append(this.side);
 
+        // A click on a pin opens its popup instead. The reader's own location (the locate
+        // button's dot and accuracy circle) is drawn with markers too, but has no popup, so
+        // a click there still shows the rock.
+        const PINS = ".maplibregl-marker:not(.maplibregl-user-location-dot, .maplibregl-user-location-accuracy-circle)";
         map.on("click", (event) => {
-            if (!this.active || event.originalEvent.target.closest?.(".maplibregl-marker")) return;
+            if (!this.active || event.originalEvent.target.closest?.(PINS)) return;
             this.inspect(event.lngLat.wrap());
         });
     }

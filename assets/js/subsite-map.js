@@ -169,6 +169,13 @@ function buildMap(maplibregl, container, config) {
     // there MapLibre pins the map over the page instead (its maplibregl-pseudo-fullscreen class).
     map.addControl(new maplibregl.FullscreenControl(), "top-right");
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+    // Shows where the reader is, as in MapLibre's "Locate the user" example. The browser
+    // asks their permission first. The map then follows them as they move, until they
+    // move the map themselves.
+    map.addControl(new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: true,
+    }), "top-right");
     map.addControl(new maplibregl.GlobeControl(), "top-right"); // switch between globe and flat map
     if (config.satellite) {
         map.addControl(new maplibregl.TerrainControl({ source: "terrain", exaggeration: TERRAIN_EXAGGERATION }), "top-right");

@@ -1,0 +1,19 @@
+{%- comment -%}
+    Photos from the iCloud Shared Album, newest first, as a grid. Clicking one opens it
+    full size (assets/js/album.js). The photos and their list (site.data.album) are copied
+    from iCloud when the site builds, by _scripts/fetch_album.rb; see the README.
+
+        {% include album.html %}
+{%- endcomment -%}
+{%- assign album = include.album | default: site.data.album -%}
+{%- if album and album.photos.size > 0 -%}
+<div class="album">
+{%- for photo in album.photos %}
+<a class="album-photo" href="{{ photo.src | relative_url }}" data-caption="{{ photo.caption | xml_escape }}" data-date="{{ photo.date }}"><img src="{{ photo.thumb | relative_url }}" alt="{{ photo.caption | default: 'A photo from the trip' | xml_escape }}" loading="lazy"></a>
+{%- endfor %}
+</div>
+<p class="album-credit">Inspired by Ben Borgers' <a href="https://ben.page/eink">e-ink picture frame</a>, which shows photos from an iCloud album.</p>
+<script src="{{ "/assets/js/album.js" | relative_url }}" defer></script>
+{%- else -%}
+<p>No photos yet.</p>
+{%- endif -%}
