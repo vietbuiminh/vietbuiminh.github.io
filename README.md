@@ -34,7 +34,9 @@ Because the site builds in Actions rather than GitHub's classic Pages builder, a
 ├── _layouts/
 │   ├── main.html        default page layout (header, breadcrumbs, footer)
 │   ├── default.html
+│   ├── main_link.html   blank subsite layout, set up from front matter
 │   └── main_ca.html, main_photo.html, main_workout.html   one-off layouts
+├── _data/subsite_themes.yml   colour themes for main_link
 ├── _includes/           header, nav, footer, breadcrumbs, signature SVG
 ├── _posts/              projects and writing, named YYYY-MM-DD-slug.md
 ├── _drafts/             unpublished posts (shown only with --drafts)
@@ -84,6 +86,41 @@ URLs follow `permalink: /:categories/:title/`, so the example above is served at
 ### Adding a tag
 
 Copy one of the files in `tags/` (e.g. `tags/engineering.md`), rename it, and change the tag name in its title and in `site.tags.<name>`.
+
+## Making a subsite
+
+`layout: main_link` is a blank theme for one-off pages. Everything about it comes from the page's front matter:
+
+```yaml
+---
+layout: main_link
+title: Trip Notes
+brief: Everything we saved along the way   # line at the bottom of the header
+bg_image: /img/cover3.png                  # optional header image
+bg_credit: "Photo: [Jane Doe](https://example.com)"   # optional credit under the header
+color_theme: ocean                         # default, mint, ocean, sunset, yellow or dark
+colors:                                    # optional: change single colours
+  link: "#d0367a"
+nav_links:                                 # optional: links on the top right
+  - label: /photos
+    url: /trip/photos/
+noindex: true                              # optional: keep search engines out
+sitemap: false
+---
+```
+
+The full list of options is at the top of `_includes/header_link.html`. Add a colour theme by adding a block to `_data/subsite_themes.yml`. It only needs the colours it changes, and `_config.yml` doesn't need a restart. To give every page in a folder the same theme, use [front matter defaults](https://jekyllrb.com/docs/configuration/front-matter-defaults/) in `_config.yml`.
+
+To add a map with pins, list the places in the page's front matter and put `{% include map.html %}` where the map should go:
+
+```yaml
+locations:
+  - name: Albuquerque
+    coords: 35.0844, -106.6504   # latitude, longitude, as Google Maps copies them
+    note: Optional, can use **markdown** and [links](https://example.com)
+```
+
+Add `satellite=true` to the include tag for satellite photos with 3D terrain. `roadtrip/index.md` is a working example, and the include's other options (tilt, height, zoom, map style) are listed at the top of `_includes/map.html`. The map code itself is in `assets/js/subsite-map.js`.
 
 ## Plugins
 
