@@ -14,3 +14,7 @@ vendor/
 
 # Editor
 .vscode/
+
+# Photos copied from the iCloud album when the site builds (_scripts/fetch_album.rb)
+assets/img/album/
+_data/album.json
