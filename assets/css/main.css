@@ -578,7 +578,7 @@ p .hover-underline-animation,
   border: 2px solid white;
   border-radius: 10px;
   background-color: var(--alert-color);
-  box-shadow: 0 0 10px var(--alert-color);
+  box-shadow: 0 0 30px var(--alert-color);
   color: var(--alert-text);
   text-align: center;
 }
@@ -590,10 +590,24 @@ p .hover-underline-animation,
 
 .alert.info {
   --alert-color: #0b72c4;
+  --alert-text: white;
 }
 
 .alert.success {
   --alert-color: rgb(34, 103, 78);
+  --alert-text: white;
+}
+
+/* While open, the red alert turns a lighter red with near-black text, easier on the
+   eyes for reading what's inside; it turns back to red as soon as it starts closing. */
+.alert:not(.warning, .info, .success):has(> details[open]:not(.closing)) {
+  --alert-color: #f87171;
+  --alert-text: #1a1a1a;
+}
+
+.alert,
+.alert .alert-panel {
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* Compact alert: assets/js/alert.js wraps the content in a <details>, with the heading as its <summary> */
@@ -661,14 +675,87 @@ main > .alert:first-child {
   background-size: 100% 3px, 3px 0;
 }
 
+/* while the panel slides closed (alert.js), the icon already shows + */
+.alert details.closing > summary::after {
+  background-size: 100% 3px, 3px 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .alert summary::after {
     transition: none;
   }
 }
 
-.alert details[open] > summary {
-  margin-bottom: 0.75em;
+.alert .alert-panel {
+  padding-top: 0.75em; /* inside the panel, so the slide animation includes it */
+}
+
+/* A compact alert at the top of the page opens over the page instead of pushing it down:
+   the bar keeps its height and the content drops down as a panel laid over what follows,
+   like a menu. Long content scrolls inside the panel. alert.js closes it on a click
+   outside or Escape. */
+.alert.hanging {
+  position: relative;
+  z-index: 5;
+}
+
+.alert.hanging .alert-panel {
+  position: absolute;
+  top: 100%; /* covers the bar's bottom border, so bar and panel join seamlessly */
+  left: -2px;
+  right: -2px;
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.75em 10px 8px 10px;
+  border: 2px solid white;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background-color: var(--alert-color);
+  box-shadow: 0 0 10px var(--alert-color);
+}
+
+.alert.hanging:has(> details[open]) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Load animation, like the rest of the page: an alert slides in with the paragraphs
+   (maintransition), and a hanging alert drops down from the top edge, appearing from
+   behind it because main hides its overflow. "both" keeps an alert hidden during its
+   delay and in place afterwards. */
+.alert {
+  animation: maintransition 0.5s ease-out 0.3s both;
+}
+
+.alert.hanging,
+main > .alert:first-child {
+  animation: alertdrop 0.5s ease-out 0.1s both;
+}
+
+@keyframes alertdrop {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert,
+  .alert.hanging,
+  main > .alert:first-child {
+    animation: none;
+  }
+
+  .alert,
+  .alert .alert-panel {
+    transition: none;
+  }
 }
 
 .alert summary:focus-visible {
