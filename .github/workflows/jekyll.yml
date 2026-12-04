@@ -12,9 +12,12 @@ on:
     branches: ["main"]
 
   # Once a day, so new photos in the iCloud album reach /roadtrip/photos/. 08:23 UTC is
-  # just after midnight in US time zones, so each day's photos go up overnight.
+  # just after midnight in US time zones, so each day's photos go up overnight. The daily
+  # runs are only for the road trip, December 27 to January 20. Cron can't name a year,
+  # so they would come back each winter: remove these lines once the trip is over.
   schedule:
-    - cron: "23 8 * * *"
+    - cron: "23 8 27-31 12 *" # December 27 to 31
+    - cron: "23 8 1-20 1 *" # January 1 to 20
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
