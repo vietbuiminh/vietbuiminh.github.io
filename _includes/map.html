@@ -12,10 +12,22 @@
           - name: Santa Fe
             coords: 35.6870, -105.9378
 
+    Or group the places into trips. Each trip gets its own pin colour and a line in the
+    key under the map, with its stops in the order listed. A place in two trips gets one
+    pin, in the first trip's colour, with both notes:
+
+        trips:
+          - name: "Trip A: there"         # quote a name that has a colon in it
+            color: "#d9480f"              # optional, default is the page's link colour
+            locations:
+              - name: Albuquerque
+                coords: 35.0844, -106.6504
+
     Optional settings on the include tag:
     satellite=true         satellite photos with roads and labels on top, and 3D terrain (starts as a globe)
     pitch=50               tilt in degrees, 0 is flat (default 50 with satellite, 0 without)
     locations=page.day2    use another front matter list, or a data file such as site.data.stops
+    trips=page.summer      the same, for a list of trips
     height="500px"         map height (default 400px)
     zoom=12                zoom when there is a single location (default 9)
     style="https://..."    another MapLibre style URL (default: OpenFreeMap liberty, or bright with satellite)
@@ -31,6 +43,18 @@
     A pin with bad coordinates is skipped, with a warning in the browser console.
 {%- endcomment -%}
 {%- assign map_locations = include.locations | default: page.locations -%}
+{%- assign map_trips = include.trips -%}
+{%- unless include.locations or include.trips -%}{%- assign map_trips = page.trips -%}{%- endunless -%}
+{%- comment -%} Every trip's places, then (in the last turn, past the end of the trips) the ones in no trip {%- endcomment -%}
+{%- capture map_pins -%}
+    {%- for i in (0..map_trips.size) -%}
+    {%- assign trip = map_trips[i] -%}
+    {%- if trip -%}{%- assign stops = trip.locations -%}{%- else -%}{%- assign stops = map_locations -%}{%- endif -%}
+    {%- for loc in stops -%}
+        ,{ "name": {{ loc.name | jsonify }}, "coords": {{ loc.coords | jsonify }}, "lat": {{ loc.lat | jsonify }}, "lng": {{ loc.lng | default: loc.lon | jsonify }}, "note": {{ loc.note | markdownify | jsonify }}, "trip": {{ trip.name | jsonify }}, "color": {{ trip.color | jsonify }} }
+    {%- endfor -%}
+    {%- endfor -%}
+{%- endcapture -%}
 {%- assign maplibre_version = "^6.21.0" -%}
 {%- if include.satellite -%}
     {%- assign map_style = include.style | default: "https://tiles.openfreemap.org/styles/bright" -%}
@@ -46,13 +70,16 @@
     "satellite": {{ include.satellite | default: false | jsonify }},
     "pitch": {{ map_pitch | jsonify }},
     "zoom": {{ include.zoom | default: 9 | jsonify }},
-    "locations": [
-    {%- for loc in map_locations %}
-        { "name": {{ loc.name | jsonify }}, "coords": {{ loc.coords | jsonify }}, "lat": {{ loc.lat | jsonify }}, "lng": {{ loc.lng | default: loc.lon | jsonify }}, "note": {{ loc.note | markdownify | jsonify }} }{% unless forloop.last %},{% endunless %}
-    {%- endfor %}
-    ]
+    "locations": [{{ map_pins | remove_first: "," }}]
 }
 {%- endcapture -%}
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@{{ maplibre_version }}/dist/maplibre-gl.css">
 <div class="subsite-map"{% if include.height %} style="--map-height: {{ include.height }}"{% endif %} role="region" aria-label="Map" data-map="{{ map_config | strip_newlines | xml_escape }}"></div>
+{%- if map_trips.size > 0 %}
+<ul class="subsite-map-key">
+    {%- for trip in map_trips %}
+    <li><span class="subsite-map-dot"{% if trip.color %} style="--trip-color: {{ trip.color | xml_escape }}"{% endif %}></span><strong>{{ trip.name | xml_escape }}</strong><br>{{ trip.locations | map: "name" | compact | join: " → " | xml_escape }}</li>
+    {%- endfor %}
+</ul>
+{%- endif %}
 <script type="module" src="{{ "/assets/js/subsite-map.js" | relative_url }}"></script>

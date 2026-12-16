@@ -228,16 +228,36 @@ function buildMap(maplibregl, container, config) {
     };
     map.addControl(new LayerButtons(showMap), "top-right");
     const pinColor = getComputedStyle(document.documentElement).getPropertyValue("--linkcolor").trim() || "#3fb1ce";
+    // Places at the same spot, such as the start of one trip and the end of another, share
+    // a pin: a second one would cover the first.
+    const spots = new Map();
     for (const p of points) {
-        const marker = new maplibregl.Marker({ color: pinColor }).setLngLat(p.lngLat);
+        const spot = p.lngLat.join();
+        if (spots.has(spot)) spots.get(spot).push(p);
+        else spots.set(spot, [p]);
+    }
+    for (const places of spots.values()) {
+        const marker = new maplibregl.Marker({ color: places[0].color || pinColor }).setLngLat(places[0].lngLat);
         const content = document.createElement("div");
-        if (p.name) {
-            const title = document.createElement("strong");
-            title.textContent = p.name;
-            content.append(title);
-            marker.getElement().setAttribute("aria-label", p.name);
+        const names = new Set();
+        for (const p of places) {
+            if (p.name && !names.has(p.name)) {
+                names.add(p.name);
+                const title = document.createElement("strong");
+                title.textContent = p.name;
+                content.append(title);
+            }
+            if (p.trip) {
+                const trip = document.createElement("p");
+                const dot = document.createElement("span");
+                dot.className = "subsite-map-dot";
+                if (p.color) dot.style.setProperty("--trip-color", p.color);
+                trip.append(dot, p.trip);
+                content.append(trip);
+            }
+            if (p.note) content.insertAdjacentHTML("beforeend", p.note);
         }
-        if (p.note) content.insertAdjacentHTML("beforeend", p.note);
+        if (names.size) marker.getElement().setAttribute("aria-label", [...names].join(", "));
         if (content.childNodes.length) {
             marker.setPopup(new maplibregl.Popup({ offset: 25, maxWidth: "min(280px, 60%)" }).setDOMContent(content));
         }

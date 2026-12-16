@@ -915,6 +915,31 @@ main > .alert:first-child {
   border-left-color: var(--backgroundcolor);
 }
 
+/* trips: the key under the map, and the dot in a trip's pin colour there and in popups */
+.subsite-map-key {
+  margin: 0 0 1em 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subsite-map-key li {
+  margin: 0 0 0.5em 0;
+  padding-left: 1.2em;
+}
+
+.subsite-map-dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--trip-color, var(--linkcolor));
+}
+
+.subsite-map-key .subsite-map-dot {
+  margin-left: -1.2em;
+}
+
 /* the hiking and geologic map buttons (LayerButtons in subsite-map.js). The icon is a
    mask, so its colour can follow the button: blue while that map shows, like the
    terrain button. */

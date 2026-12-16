@@ -2,23 +2,39 @@
 title: Trip Notes
 brief: Everything we saved along the way - Viet & Matt's NM Trip
 
-# Pins on the map. coords is "latitude, longitude": right-click a spot in
-# Google Maps and click the numbers at the top to copy them. Notes can use
-# markdown, including [links](https://...). Name and note are optional.
-# Line coords and note up under name, two spaces in from the dash.
-locations:
--   name: Heron Lake State Park
-    coords:  36.691722, -106.657353
-    note: "Meeting up with Matt's friends,\n 640 NM-95 Los Ojos, NM 87551 This scenic recreational area with a sizable lake offers camping, hiking, fishing & sailing\n(575) 588-7470 [emnrd.nm.gov](https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/)"
--   name: Gainesville, FL
-    coords: 29.6516, -82.3248
-    note: Start
--   name: LSU Center for River Studies
-    coords: 30.4362, -91.1895
-    note: "100 Terrace Ave, Baton Rouge, LA 70802\n[lsu.edu/river](https://www.lsu.edu/river/)"
--   name: Lake Meredith (McBride Canyon Campground)
-    coords: 35.543394, -101.733124
-    note: "419 E Broadway St, Fritch, TX 79036\n[nps](https://www.nps.gov/lamr/index.htm)"
+# Pins on the map, grouped by trip and listed in driving order. coords is
+# "latitude, longitude": right-click a spot in Google Maps and click the numbers
+# at the top to copy them. Notes can use markdown, including [links](https://...).
+# Name and note are optional. Line coords and note up under name.
+# To move a stop to the other trip, move its whole block.
+trips:
+-   name: "Trip A: Florida to New Mexico"
+    color: "#d9480f"
+    locations:
+    -   name: Gainesville, FL
+        coords: 29.6516, -82.3248
+        note: Start
+    -   name: Fontainebleau State Park
+        coords: 30.340287, -90.038765
+        note: "62883 LA-1089, Mandeville, LA 70448\n[lastateparks](https://www.lastateparks.com/parks-preserves/fontainebleau-state-park)"
+    -   name: Austin
+        coords: 30.2672, -97.7431
+        note: "Stay with friend,\n run with friend,\n and having chikin sando with friend."
+    -   name: Heron Lake State Park
+        coords:  36.691722, -106.657353
+        note: "Meeting up with Matt's friends,\n 640 NM-95 Los Ojos, NM 87551 This scenic recreational area with a sizable lake offers camping, hiking, fishing & sailing\n(575) 588-7470 [emnrd.nm.gov](https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/)"
+-   name: "Trip B: New Mexico to Florida"
+    color: "#1c7ed6"
+    locations:
+    -   name: Lake Meredith (McBride Canyon Campground)
+        coords: 35.543394, -101.733124
+        note: "419 E Broadway St, Fritch, TX 79036\n[nps](https://www.nps.gov/lamr/index.htm)"
+    -   name: LSU Center for River Studies
+        coords: 30.4362, -91.1895
+        note: "100 Terrace Ave, Baton Rouge, LA 70802\n[lsu.edu/river](https://www.lsu.edu/river/)"
+    -   name: Gainesville, FL
+        coords: 29.6516, -82.3248
+        note: Finish
 ---
 > ## EL Nino Risk
 >
