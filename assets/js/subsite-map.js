@@ -3,7 +3,7 @@
 
 import { GeologyPanel } from "./geology-panel.js";
 
-const TERRAIN_EXAGGERATION = 1.5; // 1 is true height; more makes hills stand out at road-trip zoom levels
+const TERRAIN_EXAGGERATION = 2.5; // 1 is true height; more makes hills stand out at road-trip zoom levels
 const TERRAIN_TILES = "https://tiles.mapterhorn.com/tilejson.json";
 const SATELLITE_TILES = "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg";
 const SATELLITE_CREDIT =

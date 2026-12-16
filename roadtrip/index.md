@@ -16,6 +16,9 @@ locations:
 -   name: LSU Center for River Studies
     coords: 30.4362, -91.1895
     note: "100 Terrace Ave, Baton Rouge, LA 70802\n[lsu.edu/river](https://www.lsu.edu/river/)"
+-   name: Lake Meredith (McBride Canyon Campground)
+    coords: 35.543394, -101.733124
+    note: "419 E Broadway St, Fritch, TX 79036\n[nps](https://www.nps.gov/lamr/index.htm)"
 ---
 > ## EL Nino Risk
 >
@@ -31,6 +34,13 @@ locations:
 > ![NWS Albuquerque map of forecast total snow accumulation across New Mexico for the latest storm](https://www.weather.gov/images/abq/winter/StormTotalSnow.jpg){: loading="lazy"}
 >
 > [More from NWS Albuquerque](https://www.weather.gov/winter?sid=abq){: .button}
+>
+> ### Northern Texas
+> The latest storm forecast from NWS Amarillo. It updates with each forecast; between storms it can show an older one.
+>
+> ![NWS Amarillo map of forecast total snow accumulation across Texas for the latest storm](https://www.weather.gov/images/ama/winter/StormTotalSnow.jpg){: loading="lazy"}
+>
+> [More from NWS Amarillo](https://www.weather.gov/winter?sid=ama){: .button}
 >
 > ### West Texas and SE New Mexico
 > The latest storm forecast from NWS Midland/Odessa.
