@@ -20,8 +20,8 @@ trips:
     -   name: Austin
         coords: 30.2672, -97.7431
         note: "Stay with friend,\n run with friend,\n and having chikin sando with friend."
-    -   name: Pine Springs Campground
-        coords: 31.8957, -104.8273
+    -   name: "Li'l Capitan (Good Guad Land Co.)"
+        coords: 31.786663, -104.871822
     -   name: White Sands National Park
         coords: 32.7872, -106.3257
         note: New Year's Eve sunset
