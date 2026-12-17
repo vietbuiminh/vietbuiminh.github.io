@@ -20,6 +20,9 @@ trips:
     -   name: Austin
         coords: 30.2672, -97.7431
         note: "Stay with friend,\n run with friend,\n and having chikin sando with friend."
+    -   name: White Sands National Park
+        coords: 32.7872, -106.3257
+        note: New Year's Eve sunset
     -   name: Heron Lake State Park
         coords:  36.691722, -106.657353
         note: "Meeting up with Matt's friends,\n 640 NM-95 Los Ojos, NM 87551 This scenic recreational area with a sizable lake offers camping, hiking, fishing & sailing\n(575) 588-7470 [emnrd.nm.gov](https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/)"
