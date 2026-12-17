@@ -23,9 +23,12 @@ trips:
     -   name: White Sands National Park
         coords: 32.7872, -106.3257
         note: New Year's Eve sunset
-    -   name: Heron Lake State Park
-        coords:  36.691722, -106.657353
-        note: "Meeting up with Matt's friends,\n 640 NM-95 Los Ojos, NM 87551 This scenic recreational area with a sizable lake offers camping, hiking, fishing & sailing\n(575) 588-7470 [emnrd.nm.gov](https://www.emnrd.nm.gov/spd/find-a-park/heron-lake-state-park/)"
+    -   name: Petroglyph National Monument
+        coords: 35.1353, -106.7100
+        note: Visit friend for a hike
+    -   name: Bandelier National Monument
+        coords: 35.7789, -106.3316
+        
 -   name: "Trip B: New Mexico to Florida"
     color: "#1c7ed6"
     locations:
