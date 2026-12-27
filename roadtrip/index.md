@@ -83,7 +83,7 @@ trips:
 
 - 12/27: We left Gainesville for Fontainbleu LO this morning. It was a cloudy and rainy ride for the first half and then cloudy and sunny once we left Florida border. 
 
-Timeline: Starting trip on 12/27 and meet at Heron on 1/4
+
 
 [New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)
 
