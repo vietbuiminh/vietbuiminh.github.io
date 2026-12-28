@@ -145,6 +145,11 @@ main {
   overflow: hidden;
 }
 
+main ul,
+main ol {
+  padding-inline-start: 1.5em;
+}
+
 main>p,
 .gallery {
   opacity: 0;
