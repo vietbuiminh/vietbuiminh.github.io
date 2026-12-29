@@ -83,6 +83,7 @@ trips:
 
 ## Beta 
 
+- Morning Shoal creek running with Morgan! and visited Kerby Lane Cafe for some chia pudding and pancakey. oh wait, we also went to Mr Pickle Candy across the road for kitty snack. You might think we are done with the activities but somehow we were able to rally for ABT for down time for work and hit the bouldering wall right after it. 
 - 12/29: Neptune the cat (/photo) is such a cutie, woke me up in the middle of the night playing with the most quiet object, plastic bag. Love him tho. Today will be a downtime to hangout with my friend and explore Austin.
 - A lot of road construction when we headed toward Houston, we stopped here for food and peepee break. 
 - 12/28: The temp dropped to 38F in the morning, but we had fun walking at night before. Checking out the park and the water front looking adjacent to Pontchartrain, tbh that is a long word to type or even remember. We saw a herd of deer, and Matt thought those were a herd of dog at first. We left for Austin!
