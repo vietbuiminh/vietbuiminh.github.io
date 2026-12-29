@@ -91,5 +91,6 @@ trips:
 
 [New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)
 
+## Map
 
 {% include map.html satellite=true %}
