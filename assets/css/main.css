@@ -600,6 +600,15 @@ p .hover-underline-animation,
   --alert-text: white;
 }
 
+.alert.trip-beta {
+  --alert-color: var(--backgroundcolor);
+  --alert-text: var(--textcolor);
+  --alert-bg: var(--backgroundcolor);
+  --alert-border: var(--backgroundcolor);
+  filter: none;
+  text-align: left;
+}
+
 .alert.success {
   --alert-color: rgb(34, 103, 78);
   --alert-text: white;
