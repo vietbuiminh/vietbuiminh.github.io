@@ -605,14 +605,13 @@ p .hover-underline-animation,
   --alert-text: white;
 }
 
-/* While open, the red alert keeps its red heading bar with white text, and its border
-   turns red; the content below turns white with the theme's text colour, easier on the
-   eyes for reading. It all turns back as soon as it starts closing. */
-.alert:not(.warning, .info, .success):has(> details[open]:not(.closing)) {
+/* While open, red and blue alerts keep their coloured heading bar; the content below
+   turns white with the theme's text colour, easier on the eyes for reading. */
+.alert:not(.warning, .success):has(> details[open]:not(.closing)) {
   --alert-border: var(--alert-color);
 }
 
-.alert:not(.warning, .info, .success):has(> details[open]:not(.closing)) .alert-panel {
+.alert:not(.warning, .success):has(> details[open]:not(.closing)) .alert-panel {
   --alert-bg: white;
   --alert-text: var(--textcolor);
 }

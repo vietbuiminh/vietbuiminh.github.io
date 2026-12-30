@@ -175,7 +175,7 @@ All styles are in [`assets/css/main.css`](assets/css/main.css).
   {: .alert .warning}
   ```
 
-  Set any other colour with `{: .alert style="--alert-color: purple"}`. Add `.compact` to show only the heading until the box is clicked (`{: .alert .compact}`); [`assets/js/alert.js`](assets/js/alert.js) does the folding, and every layout loads it.
+  Set any other colour with `{: .alert style="--alert-color: purple"}`. Add `.compact` to show only the heading until the box is clicked (`{: .alert .compact}`); [`assets/js/alert.js`](assets/js/alert.js) does the folding, and every layout loads it. Expanded red and blue alerts keep their coloured heading and use a white content panel.
 
 ## Notes to myself: Liquid
 
