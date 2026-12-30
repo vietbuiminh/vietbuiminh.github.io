@@ -87,6 +87,7 @@ trips:
 
 > ## Beta 
 >
+> - Approximately passing Fredericksburg and stopped by some western Texas town for BBQ, we are reaching a region of exposed layers from the Cretaceaus approx. 140 Ma! these landscape were once under a shallow ocean seaway. Because of the paleo condition it was a hot spot for seashells creatures to thrive, die and deposit and over time leading to these limestone layer we are seeing here. pretty cool stuff, and it get up here is thru tectonic activities and that is a whole another host of geological event that i will leave out. 
 > - 12/30: Leaving Austin for Guadalupe. Stopped by Nervous Charlie for a few banging bagels, keep Austin weird. I wish Gainesville FL has more places like this. 
 > - Right after dilly dallying with V0-1 bouldering, it was time chicken sando at Ben & Lynn, it was a drive and the food was good with soft serve of biscoff crumb of somesort. We then head back and called a day. Me and Matt attempted for thrifting and gearing up for NM but we ended up in a bookstore at the end. Didn’t know Austin want to keep it weird literally because the 37th Light street was very funny. Stuff Animal Space Agency (SASA) and cat voting campaign?!? It was fun. 
 > - Morning Shoal creek running with Morgan! and visited Kerby Lane Cafe for some chia pudding and pancakey. oh wait, we also went to Mr Pickle Candy across the road for kitty snack. You might think we are done with the activities but somehow we were able to rally for ABT for down time for work and hit the bouldering wall right after it. 
