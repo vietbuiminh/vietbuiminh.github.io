@@ -83,6 +83,7 @@ trips:
 
 > ## Beta 
 >
+> - Right after dilly dallying with V0-1 bouldering, it was time chicken sando at Ben & Lynn, it was a drive and the food was good with soft serve of biscoff crumb of somesort. We then head back and called a day. Me and Matt attempted for thrifting and gearing up for NM but we ended up in a bookstore at the end. Didn’t know Austin want to keep it weird literally because the 37th Light street was very funny. Stuff Animal Space Agency (SASA) and cat voting campaign?!? It was fun. 
 > - Morning Shoal creek running with Morgan! and visited Kerby Lane Cafe for some chia pudding and pancakey. oh wait, we also went to Mr Pickle Candy across the road for kitty snack. You might think we are done with the activities but somehow we were able to rally for ABT for down time for work and hit the bouldering wall right after it. 
 > - 12/29: Neptune the cat (/photo) is such a cutie, woke me up in the middle of the night playing with the most quiet object, plastic bag. Love him tho. Today will be a downtime to hangout with my friend and explore Austin.
 > - A lot of road construction when we headed toward Houston, we stopped here for food and peepee break. 
