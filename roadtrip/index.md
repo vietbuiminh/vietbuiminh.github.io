@@ -81,6 +81,8 @@ trips:
 > [More from CPC](https://www.cpc.ncep.noaa.gov/products/predictions/threats/threats.php){: .button}
 {: .alert .compact}
 
+[New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)
+
 > ## Beta 
 >
 > - Right after dilly dallying with V0-1 bouldering, it was time chicken sando at Ben & Lynn, it was a drive and the food was good with soft serve of biscoff crumb of somesort. We then head back and called a day. Me and Matt attempted for thrifting and gearing up for NM but we ended up in a bookstore at the end. Didn’t know Austin want to keep it weird literally because the 37th Light street was very funny. Stuff Animal Space Agency (SASA) and cat voting campaign?!? It was fun. 
@@ -91,8 +93,6 @@ trips:
 > - 12/27: We left Gainesville for Fontainbleu LO this morning. It was a cloudy and rainy ride for the first half and then cloudy and sunny once we left Florida border. 
 {: .alert .info .compact .trip-beta}
 
-
-[New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)
 
 ## Map
 
