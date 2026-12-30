@@ -622,7 +622,7 @@ p .hover-underline-animation,
 }
 
 .alert:not(.warning, .success):has(> details[open]:not(.closing)) .alert-panel {
-  --alert-bg: white;
+  --alert-bg: none;
   --alert-text: var(--textcolor);
 }
 
