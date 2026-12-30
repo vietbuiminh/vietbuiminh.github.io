@@ -22,8 +22,10 @@ trips:
         note: "Stay with friend,\n run with friend,\n and having chikin sando with friend."
     -   name: "Li'l Capitan (Good Guad Land Co.)"
         coords: 31.786663, -104.871822
-    -   name: White Sands National Park
-        coords: 32.7872, -106.3257
+    -   name: Guadelupe and Carlsbad Cavern NP
+        coords: 31.8775682, -104.8350074
+    -   name: Dog Cayon
+        coords: 31.9951400, -104.8325947
         note: New Year's Eve sunset
     -   name: Petroglyph National Monument
         coords: 35.1353, -106.7100
