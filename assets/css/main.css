@@ -604,7 +604,7 @@ p .hover-underline-animation,
   --alert-color: #000;
   --alert-text: var(--textcolor);
   --alert-bg: var(--backgroundcolor);
-  --alert-border: #000;
+  --alert-border: var(--textcolor);
   filter: none;
   margin-bottom: 0.25em;
   text-align: left;
