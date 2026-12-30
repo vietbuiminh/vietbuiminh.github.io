@@ -601,11 +601,12 @@ p .hover-underline-animation,
 }
 
 .alert.trip-beta {
-  --alert-color: var(--backgroundcolor);
+  --alert-color: #000;
   --alert-text: var(--textcolor);
   --alert-bg: var(--backgroundcolor);
-  --alert-border: var(--backgroundcolor);
+  --alert-border: #000;
   filter: none;
+  margin-bottom: 0.25em;
   text-align: left;
 }
 
@@ -665,6 +666,10 @@ main > .alert:first-child {
   padding: 0 2.25em;
   cursor: pointer;
   list-style: none;
+}
+
+.alert.trip-beta summary {
+  padding-left: 0;
 }
 
 .alert summary::-webkit-details-marker {
