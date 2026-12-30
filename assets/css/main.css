@@ -603,7 +603,7 @@ p .hover-underline-animation,
 .alert.trip-beta {
   --alert-color: #000;
   --alert-text: var(--textcolor);
-  --alert-bg: var(--backgroundcolor);
+  --alert-bg: none;
   --alert-border: var(--textcolor);
   filter: none;
   margin-bottom: 0.25em;
