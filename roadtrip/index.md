@@ -89,7 +89,7 @@ trips:
 > - A lot of road construction when we headed toward Houston, we stopped here for food and peepee break. 
 > - 12/28: The temp dropped to 38F in the morning, but we had fun walking at night before. Checking out the park and the water front looking adjacent to Pontchartrain, tbh that is a long word to type or even remember. We saw a herd of deer, and Matt thought those were a herd of dog at first. We left for Austin!
 > - 12/27: We left Gainesville for Fontainbleu LO this morning. It was a cloudy and rainy ride for the first half and then cloudy and sunny once we left Florida border. 
-{: .alert .info .compact}
+{: .alert .info .compact .trip-beta}
 
 
 [New Mexico Geology Roadtrip](https://plantsandrocks.blogspot.com/2011/12/recommended-reading-geology-of-northern.html)
