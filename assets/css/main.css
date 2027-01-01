@@ -603,7 +603,7 @@ p .hover-underline-animation,
 .alert.trip-beta {
   --alert-color: #000;
   --alert-text: var(--textcolor);
-  --alert-bg: none;
+  --alert-bg: white;
   --alert-border: var(--textcolor);
   filter: none;
   margin-bottom: 0.25em;
@@ -622,7 +622,7 @@ p .hover-underline-animation,
 }
 
 .alert:not(.warning, .success):has(> details[open]:not(.closing)) .alert-panel {
-  --alert-bg: none;
+  --alert-bg: white;
   --alert-text: var(--textcolor);
 }
 
